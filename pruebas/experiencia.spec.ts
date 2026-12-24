@@ -117,6 +117,24 @@ test("el diseño llega completo a la cotización y al enlace", async ({ page, co
   await expect(salon.getByLabel("Letras luminosas")).toHaveValue("ANA&LUI");
 });
 
+test("cada página de evento abre su diseño sin borrar lo elegido", async ({ page }) => {
+  await sinEntrada(page);
+  await page.goto("/bodas");
+  await page.getByRole("link", { name: "Diseñar en 3D" }).click();
+  await expect(page.locator('#disena input[value="boda"]')).toBeChecked();
+  await expect(page.locator('#disena input[value="florero"]')).toBeChecked();
+  await expect(page.getByText("Estás viendo un diseño compartido")).toBeHidden();
+  await expect(page.locator("#disena")).toBeInViewport();
+
+  await page.locator('#disena input[value="esmeralda"]').focus();
+  await page.keyboard.press("Space");
+  await expect(page.locator('#disena input[value="esmeralda"]')).toBeChecked();
+  await page.locator("#eventos").getByRole("link", { name: /Bautizos/ }).click();
+  await page.getByRole("link", { name: "Diseñar en 3D" }).click();
+  await expect(page.locator('#disena input[value="bautizo"]')).toBeChecked();
+  await expect(page.locator('#disena input[value="esmeralda"]')).toBeChecked();
+});
+
 test("el diseñador se usa con teclado", async ({ page }) => {
   await sinEntrada(page);
   await page.goto("/");

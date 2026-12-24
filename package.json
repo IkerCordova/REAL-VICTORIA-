@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "tipos": "tsc --noEmit",
+    "revision": "node scripts/revision.mjs",
     "imagenes": "node scripts/preparar-imagenes.mjs",
     "pruebas": "playwright test"
   },

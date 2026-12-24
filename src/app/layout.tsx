@@ -28,6 +28,8 @@ export const metadata: Metadata = {
     "Salón de eventos en Tepic con patio de césped y luces colgantes. XV años, bodas, cumpleaños y bautizos. Conoce Real Victoria y cotiza por WhatsApp.",
   applicationName: negocio.nombreCorto,
   creator: agencia.nombre,
+  // La versión de revisión no debe aparecer en buscadores.
+  robots: process.env.NEXT_PUBLIC_REVISION === "1" ? { index: false, follow: false } : undefined,
   openGraph: {
     type: "website",
     locale: "es_MX",

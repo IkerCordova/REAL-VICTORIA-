@@ -2,7 +2,7 @@
 
 Sitio web de Salón de Eventos Real Victoria, en Tepic, Nayarit. Desarrollado por VANTIA.
 
-El sitio está terminado y probado en local. **No está publicado.** Antes de publicarlo, revisa [Pendientes por confirmar con el cliente](#pendientes-por-confirmar-con-el-cliente).
+El sitio está terminado. Hay una **versión de revisión** en https://ikercordova.github.io/REAL-VICTORIA-/ para verla en el teléfono y confirmar datos con el salón; pide a los buscadores que no la muestren. El lanzamiento definitivo está pendiente: antes, revisa [Pendientes por confirmar con el cliente](#pendientes-por-confirmar-con-el-cliente).
 
 Al entrar, el escudo del salón se arma y se abre como una puerta hacia el patio. Después se recorre el lugar, se diseña el evento en 3D y ese diseño se va con la cotización.
 
@@ -30,6 +30,7 @@ Abre http://localhost:3000.
 | `npm run lint` | Revisa el código |
 | `npm run tipos` | Revisa los tipos de TypeScript |
 | `npm run pruebas` | Pruebas automáticas; antes hay que compilar |
+| `npm run revision` | Genera la versión de revisión en `out/` |
 | `npm run imagenes` | Regenera las fotos del sitio a partir de `assets/originales` y `assets/alta` |
 
 Las pruebas usan Chromium. Si no lo tienes, instálalo con `npx playwright install chromium`, o indica uno ya instalado con la variable `CHROMIUM_PATH`.
@@ -125,6 +126,18 @@ El límite por IP vive en la memoria del servidor. En un alojamiento sin servido
 - **Medición:** los clics en WhatsApp, llamadas y envíos ya generan eventos en `dataLayer`, pero solo si existe Google Tag Manager. No hay ninguna cuenta conectada. Al conectarla, hay que actualizar el aviso de privacidad.
 - **Ficha de Google:** agregar la dirección del sitio cuando esté publicado y dar de alta el sitemap en Search Console.
 
+## Versión de revisión
+
+Es el mismo sitio sin servidor, alojado en GitHub Pages. Se publica en la rama `gh-pages`, que solo guarda el resultado compilado y se reemplaza cada vez.
+
+```bash
+npm run revision -- --publicar
+```
+
+Diferencias con la versión completa: no recibe cotizaciones por webhook ni correo, solo por WhatsApp; no manda las cabeceras de seguridad de `next.config.ts`; y las fotos se generan al compilar, en WebP. Los archivos que terminan en `.servidor.ts` no se incluyen.
+
+Cualquiera con el enlace puede verla. Al lanzar el sitio definitivo, desactiva GitHub Pages en la configuración del repositorio.
+
 ## Publicar
 
 Publicar el sitio, comprar el dominio y contratar el alojamiento requieren autorización.
@@ -158,7 +171,7 @@ CLS de 0 en todas. El inicio en móvil se midió tres veces, con el 3D encendido
 
 ### Pruebas automáticas
 
-139 pruebas aprobadas en cinco tamaños: iPhone, Android, tablet, laptop de 1366 px y monitor de 1920 px. Algunas se ejecutan en un solo tamaño porque su resultado no depende de la pantalla. Cubren:
+144 pruebas aprobadas en cinco tamaños: iPhone, Android, tablet, laptop de 1366 px y monitor de 1920 px. Algunas se ejecutan en un solo tamaño porque su resultado no depende de la pantalla. Cubren:
 
 - carga sin errores de consola, sin imágenes rotas y sin desbordes horizontales;
 - accesibilidad WCAG 2 AA con axe;
@@ -167,7 +180,8 @@ CLS de 0 en todas. El inicio en móvil se midió tres veces, con el 3D encendido
 - entrada: que se arma, se puede saltar, no se repite y respeta el movimiento reducido;
 - recorrido, diseñador 3D, enlace compartido, uso con teclado y equipos sin WebGL;
 - mobiliario, menú móvil, filtros, galería ampliada y barra fija;
-- validación y envío del formulario por WhatsApp, con y sin diseño.
+- validación y envío del formulario por WhatsApp, con y sin diseño;
+- paso de cada página de evento al diseñador.
 
 Otras 3 pruebas cubren el envío por servidor contra un webhook local: confirmación, diseño adjunto, falla del canal, spam, datos inválidos, otros orígenes y límite de envíos. Solo corren si el sitio se compiló con ese webhook; las instrucciones están en `pruebas/entrega.spec.ts`.
 

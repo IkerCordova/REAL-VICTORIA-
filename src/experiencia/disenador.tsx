@@ -20,8 +20,9 @@ import {
   MAX_LETRAS,
   sillas,
 } from "@/lib/diseno";
+import { sitioActual } from "@/lib/rutas";
 import vistaPrevia from "@/assets/salon/vista-previa.jpg";
-import { cambiarDiseno, elegirEvento, pedirCotizacion, sugerir, useDiseno } from "./diseno-store";
+import { abrirEnlace, cambiarDiseno, elegirEvento, pedirCotizacion, sugerir, useDiseno } from "./diseno-store";
 import type { SalonVirtual, Vista } from "./salon/escena";
 
 const vistas: { clave: Vista; nombre: string }[] = [
@@ -104,6 +105,8 @@ export function Disenador() {
     };
   }, []);
 
+  useEffect(abrirEnlace, []);
+
   // Un enlace compartido lleva directo al diseño.
   useEffect(() => {
     if (compartido) document.getElementById("disena")?.scrollIntoView({ behavior: "instant" });
@@ -142,7 +145,7 @@ export function Disenador() {
 
   const copiar = async () => {
     try {
-      await navigator.clipboard.writeText(enlaceDiseno(location.origin, diseno));
+      await navigator.clipboard.writeText(enlaceDiseno(sitioActual(), diseno));
       setAviso("Enlace copiado");
       registrar("diseno", { accion: "enlace" });
     } catch {

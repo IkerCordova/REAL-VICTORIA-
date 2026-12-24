@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BotonEnlace } from "@/components/boton";
 import { type ClaveFoto, fotos } from "@/content/fotos";
+import { urlFoto } from "@/lib/rutas";
 import { ABRIR, hayEntrada } from "./eventos-entrada";
 import type { Espacio, Estado, VisorDeFotos } from "./fotos-3d";
 
@@ -199,7 +200,7 @@ export function Viaje() {
         // En el teléfono, la primera escena reutiliza la foto de la portada.
         const portada = i === 0 && modesto ? nodo.querySelector("img") : null;
         const imagen = portada ?? new window.Image();
-        if (!portada) imagen.src = `/_next/image?url=${encodeURIComponent(src.src)}&w=${modesto ? Math.min(w, 2048) : w}&q=75`;
+        if (!portada) imagen.src = urlFoto(src.src, modesto ? Math.min(w, 2048) : w);
         await imagen.decode();
         const mapa = await createImageBitmap(imagen);
         if (!vivo) return;

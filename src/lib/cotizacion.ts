@@ -1,5 +1,6 @@
 import { tiposDeEvento } from "@/content/eventos";
 import { urlSitio } from "@/content/negocio";
+import { sitioActual } from "@/lib/rutas";
 import { descifrar, describir, enlaceDiseno } from "./diseno";
 
 /** Lo usan por igual el formulario (navegador) y la API (servidor). */
@@ -114,7 +115,7 @@ export function redactarMensaje(datos: Cotizacion) {
   );
   const diseno = descifrar(datos.diseno);
   // En el navegador, el enlace usa el dominio que la persona está visitando.
-  const base = typeof location === "undefined" ? urlSitio : location.origin;
+  const base = typeof location === "undefined" ? urlSitio : sitioActual();
   if (diseno) lineas.push(`Mi diseño: ${describir(diseno)}`, `Ver mi diseño: ${enlaceDiseno(base, diseno)}`);
   if (datos.comentarios.trim()) lineas.push(`Comentarios: ${datos.comentarios.trim()}`);
   return lineas.join("\n");
