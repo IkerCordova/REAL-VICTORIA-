@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,20465,a=>{a.q("/REAL-VICTORIA-/_next/static/media/marmol.3dacdrs7jm5ar.jpg")},93639,a=>{a.q("/REAL-VICTORIA-/_next/static/media/muro-verde.28vs1ppsa3adb.jpg")}]);

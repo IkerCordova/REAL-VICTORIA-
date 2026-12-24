@@ -1,0 +1,6 @@
+:HL["/REAL-VICTORIA-/_next/static/chunks/2in9ci6upn8ba.css","style"]
+:HL["/REAL-VICTORIA-/_next/static/media/1865431d70e3f8de-s.p.1azfzpda9l5o4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/REAL-VICTORIA-/_next/static/media/c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/REAL-VICTORIA-/_next/static/chunks/0rwscgxjd5781.css","style"]
+1:[["children",{"s":"__PAGE__","h":128}]]
+0:{"b":"V8GytWH7mOx-XfdviTdwr","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
